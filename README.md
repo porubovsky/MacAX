@@ -50,3 +50,20 @@ Use the current frame and offsets from its top left. On scaled displays multiply
 Команда shot делает один снимок прямоугольника активного окна. Используйте её только там, где одиночные снимки работают стабильно. Закройте уведомления и перекрывающие окна. Удалите PNG после проверки. Команда click принимает идентификатор приложения, четыре числа из frame через запятую и две координаты в экранных точках от левого верхнего угла окна. Если окно переместилось, сделайте новый снимок.
 
 Please report the Mac model, macOS version, display scale and failing command in issues. Remove personal data and avoid posting raw window trees or desktop images.
+
+## Scroll, shortcuts and drag
+
+Use frame to get the current window rectangle without a screenshot. Bring the target to the front first. Replace BUNDLE with its identifier.
+
+    rect=$(./macax frame BUNDLE)
+    ./macax scroll BUNDLE "$rect" 100 100 0 -120
+    ./macax drag BUNDLE "$rect" 80 90 280 180
+    ./macax key BUNDLE cmd+shift+z
+
+Scroll takes local X Y followed by horizontal and vertical pixel deltas (±2000, positive left/up). Drag takes start X Y and end X Y in the same window. If a location check fails mid-drag, MacAX releases at the last checked point. This may leave a partial change.
+
+Shortcuts use US physical key positions. Combine cmd, ctrl, option and shift with one letter, digit, arrow (left/right/up/down), enter, tab, space, esc, backspace, delete, home, end, pageup or pagedown. Input events are system-wide after the focus check. System shortcuts can affect other apps. Keep focus stable and avoid recording shortcuts.
+
+After building, run bash tests/check.sh from the repository root. This opens a temporary test window and posts real input events. Leave it focused until the test finishes. No screenshot is needed.
+
+По-русски — frame возвращает границы окна без снимка. Команда scroll принимает точку и смещения по двум осям, drag — начальную и конечную точки, key — сочетание клавиш. До завершения команды не меняйте активное окно. Системные сочетания могут затронуть другие приложения.

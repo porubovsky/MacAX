@@ -31,7 +31,7 @@ func get(_ e: AXUIElement, _ key: String) -> CFTypeRef? {
 }
 guard let w = get(root, "AXFocusedWindow") ?? (get(root, "AXWindows") as? [AXUIElement])?.first
 else { fail("No accessible window") }
-if ["shot", "click"].contains(args[0]) {
+if ["shot", "click", "scroll", "drag", "key", "frame"].contains(args[0]) {
   visual(w as! AXUIElement, app)
   exit(0)
 }
